@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<aiml version="2.0">
+    <category>
+        <pattern>hello</pattern>
+        <template>Hello! Welcome to the student career services chat room. Please type "start" to get started. If you need "help" please type the word help. If you need to go back to the main welcome selection page type "back" at any point.</template>
+    </category>
+
+    <category>
+        <pattern>hi</pattern>
+        <template>Hello! Welcome to the student career services chat room. Please type "start" to get started. If you need "help" please type the word help. If you need to go back to the main welcome selection page type "back" at any point.</template>
+    </category>
+    
+     <category>
+        <pattern>back</pattern>
+        <template>Hello! Welcome to the student career services chat room. Please type "start" to get started. If you need "help" please type the word help. If you need to go back to the main welcome selection page type "back" at any point.</template>
+    </category>
+        
+        
+    <category>
+        <pattern>help ^</pattern>
+        <template>For additional help, it is best to schedule an appointment with a student advisor. Please select your ideal appointment time below.
+            <button>
+                <text>8:15 AM (Central Time)</text>
+                <postback>thank you</postback>
+            </button>
+            <button>
+                <text>11:45 AM (Central Time)</text>
+                <postback>thank you</postback>
+            </button>
+            <button>
+                <text>1:20 PM (Central Time)</text>
+                <postback>thank you</postback>
+            </button>
+            <button>
+                <text>2:00 PM (Central Time)</text>
+                <postback>thank you</postback>
+            </button>
+            <button>
+                <text>2:45 PM (Central Time)</text>
+                <postback>thank you</postback>
+            </button>
+            <button>
+                <text>None of the times work</text>
+                <postback>email advisor</postback>
+            </button>
+        </template>
+    </category>
+
+    <category>
+        <pattern>thank you</pattern>
+        <template>Thank you! Your student advisor will be notified of your request and will reach out at the desired appointment time.</template>
+    </category>
+
+    <category>
+        <pattern>email advisor</pattern>
+        <template>We do apologize, our schedule is busy. Please email us directly at <b> university@university.edu</b> and we will work with you to arrange a time that works best!</template>
+    </category>
+</aiml>

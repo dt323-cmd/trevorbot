@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="2.0">
+
+    <category>
+        <pattern>start</pattern>
+        <template>Welcome! I am Trevorbot, the student career bot for the department of Computer Science. To get started please select from the options below:
+            <button>
+                <text>Learn about top 5 careers in Computer Science</text>
+                <postback>top careers</postback>
+            </button>
+            <button>
+                <text>Help me pick a career</text>
+                <postback>find a career</postback>
+            </button>    
+        </template>
+    </category>
+    
+    <category>
+        <pattern>top careers</pattern>
+        <template>Here are 5 Computer Science careers that you can look into
+            <button>
+                <text>Software Developer</text>
+                <postback>explain software developer</postback>
+            </button>
+            <button>
+                <text>Data Analyst</text>
+                <postback>explain data analyst</postback>
+            </button>
+            <button>
+                <text>Security Analyst</text>
+                <postback>explain security analyst</postback>
+            </button>
+            <button>
+                <text>Business Analyst</text>
+                <postback>explain business analyst</postback>
+            </button>
+            <button>
+                <text>Web Developer</text>
+                <postback>explain web developer</postback>
+            </button>
+        </template>
+    </category>
+
+    <!-- Career Explanation Details (Now directly linked from top careers) -->
+
+    <category>
+        <pattern>explain software developer</pattern>
+        <template>
+            A <b>Software Developer</b> writes, tests, and maintains code for applications, systems, or services. 
+            They often work with programming languages like Java, Python, or C++ and collaborate with designers, product managers, and QA testers to build scalable software solutions.
+        </template>
+    </category>
+
+    <category>
+        <pattern>explain data analyst</pattern>
+        <template>
+            A <b>Data Analyst</b> collects, cleans, and analyzes data to uncover trends, patterns, and insights that help businesses make better decisions. 
+            They use tools like Excel, SQL, Python, and Tableau, and often work in marketing, finance, healthcare, or tech industries.
+        </template>
+    </category>
+
+    <category>
+        <pattern>explain security analyst</pattern>
+        <template>
+            A <b>Security Analyst</b> protects an organization's digital assets by identifying vulnerabilities, monitoring for breaches, and implementing safeguards. 
+            They may work with firewalls, encryption, intrusion detection systems, and stay updated on cybersecurity threats.
+        </template>
+    </category>
+
+    <category>
+        <pattern>explain business analyst</pattern>
+        <template>
+            A <b>Business Analyst</b> bridges the gap between IT and business teams by identifying needs and proposing technical solutions. 
+            They gather requirements, document workflows, and help ensure projects align with business goals.
+        </template>
+    </category>
+
+    <category>
+        <pattern>explain web developer</pattern>
+        <template>
+            A <b>Web Developer</b> builds interactive websites and web applications using languages like HTML, CSS, JavaScript, and frameworks like React or Angular. 
+            They may specialize in front-end (UI/UX), back-end (servers/databases), or full-stack development.
+        </template>
+    </category>
+
+    <!-- Guided Career Picker Flow -->
+
+    <category>
+        <pattern>find a career</pattern>
+        <template>Let's start by asking a few questions to help find the best career fit for you.
+        <br></br><br></br>
+        Do you like working with databases or maybe managing people's data?
+            <button>
+                <text>Yes</text>
+                <postback>data analyst question 2</postback>
+            </button>
+            <button>
+                <text>No</text>
+                <postback>web dev question</postback>
+            </button>
+        </template>
+    </category>
+
+    <category>
+        <pattern>web dev question</pattern>
+        <template>Do you enjoy building websites or user interfaces?
+            <button>
+                <text>yes</text>
+                <postback>web dev question 3</postback>
+            </button>
+            <button>
+                <text>No</text>
+                <postback>software dev question</postback>
+            </button>
+        </template>
+    </category>
+
+    <category>
+        <pattern>software dev question</pattern>
+        <template>Do you enjoy solving problems by writing code and building software systems?
+            <button>
+                <text>yes</text>
+                <postback>career software developer</postback>
+            </button>
+            <button>
+                <text>No</text>
+                <postback>business analyst question</postback>
+            </button>
+        </template>
+    </category>
+
+    <category>
+        <pattern>data analyst question</pattern>
+        <template>Do you enjoy working with numbers, statistics, or data visualization tools?
+            <button>
+                <text>yes</text>
+                <postback>data analyst question 2</postback>
+            </button>
+            <button>
+                <text>No</text>
+                <postback>business analyst question</postback>
+            </button>
+        </template>
+    </category>
+
+    <category>
+        <pattern>data analyst question 2</pattern>
+        <template>Do you enjoy taking the time to analyze things in detail?
+            <button>
+                <text>yes</text>
+                <postback>career data analyst</postback>
+            </button>
+            <button>
+                <text>No</text>
+                <postback>security analyst question</postback>
+            </button>
+        </template>
+    </category>
+
+    <category>
+        <pattern>business analyst question</pattern>
+        <template>Do you enjoy bridging the gap between technology and business needs?
+            <button>
+                <text>yes</text>
+                <postback>career business analyst</postback>
+            </button>
+            <button>
+                <text>No</text>
+                <postback>security analyst question</postback>
+            </button>
+        </template>
+    </category>
+
+    <category>
+        <pattern>security analyst question</pattern>
+        <template>Are you interested in protecting systems and networks from malicious actors by identifying potential vulnerabilities in a system?
+            <button>
+                <text>yes</text>
+                <postback>career security analyst</postback>
+            </button>
+            <button>
+                <text>No</text>
+                <postback>find a career</postback>
+            </button>
+        </template>
+    </category>
+
+    <category>
+        <pattern>web dev question 3</pattern>
+        <template> Do you enjoy building full applications or software systems from scratch, but not focusing too much on their security?
+            <button>
+                <text>Yes</text>
+                <postback>career web developer</postback>
+            </button>
+            <button>
+                <text>No</text>
+                <postback>security analyst question</postback>
+            </button>
+        </template>
+    </category>
+
+    <!-- Guided Output (Uses "You might be a great fit...") -->
+
+    <category>
+        <pattern>career software developer</pattern>
+        <template>Based on your answers, you might be a great fit for a <b>Software Developer</b> role! Software developers design, build, and maintain applications and systems used by businesses and consumers.</template>
+    </category>
+
+    <category>
+        <pattern>career data analyst</pattern>
+        <template>Based on your answers, you might be a great fit for a <b>Data Analyst</b> role! Data analysts interpret complex data to help organizations make informed business decisions.</template>
+    </category>
+
+    <category>
+        <pattern>career security analyst</pattern>
+        <template>Based on your answers, you might be a great fit for a <b>Security Analyst</b> role! Security analysts help protect computer systems and networks from cyber threats and unauthorized access.</template>
+    </category>
+
+    <category>
+        <pattern>career business analyst</pattern>
+        <template>Based on your answers, you might be a great fit for a <b>Business Analyst</b> role! Business analysts analyze processes and systems to bridge the gap between IT and business goals.</template>
+    </category>
+
+    <category>
+        <pattern>career web developer</pattern>
+        <template>Based on your answers, you might be a great fit for a <b>Web Developer</b> role! Web developers design and build responsive, user-friendly websites and web apps using modern frameworks and tools.</template>
+    </category>
+
+</aiml>
